@@ -13,6 +13,7 @@ class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
         fields = ['name', 'description', 'price']
+        exclude = ('owner', 'is_published')
 
 
     def clean_price(self):
@@ -46,3 +47,9 @@ class ProductForm(forms.ModelForm):
     def clean_description(self):
         description = self.cleaned_data.get('description')
         return self._validate_text(description)
+
+
+class ProductModeratorForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = ('is_published',)

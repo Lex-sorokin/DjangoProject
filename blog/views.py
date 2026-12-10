@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.db.models import F
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -44,20 +45,23 @@ class BlogPostDetailView(DetailView):
         return post
 
 
-class BlogPostCreateView(CreateView):
+class BlogPostCreateView(PermissionRequiredMixin, CreateView):
     model = BlogPost
     fields = ['title', 'content', 'preview', 'is_published']
     template_name = 'blog/blogpost_form.html'
+    permission_required = 'blog.add_blogpost'
 
 
-class BlogPostUpdateView(UpdateView):
+class BlogPostUpdateView(PermissionRequiredMixin, UpdateView):
     model = BlogPost
     fields = ['title', 'content', 'preview', 'is_published']
     template_name = 'blog/blogpost_form.html'
     success_url = '/blog/{id}/'
+    permission_required = 'blog.change_blogpost'
 
 
-class BlogPostDeleteView(DeleteView):
+class BlogPostDeleteView(PermissionRequiredMixin, DeleteView):
     model = BlogPost
     template_name = 'blog/blogpost_confirm_delete.html'
     success_url = reverse_lazy('blog:list')
+    permission_required = 'blog.delete_blogpost'
