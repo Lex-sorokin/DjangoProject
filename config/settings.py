@@ -22,7 +22,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'catalog',
     'blog',
+    'users',
 ]
+
+AUTH_USER_MODEL = 'users.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -95,6 +98,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': "users.email_backend.ReadableConsoleEmailBackend", # Для вывода писем в консоль вместо отправления реального письма
     },
 }
+
+
+DEFAULT_FROM_EMAIL = 'noreply@example.com'
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
