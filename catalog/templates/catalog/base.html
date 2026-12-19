@@ -86,29 +86,38 @@
 {% include 'catalog/includes/inc_menu.html' %}
 <main>
     <section class="py-5 text-center container">
-        <div class="row py-lg-5">
+        <div class="row py-2">
             <div class="col-lg-6 col-md-8 mx-auto"><h1 class="fw-light">Наш магазинчик</h1>
                 <p class="lead text-body-secondary">Если в поисках того что вам нужно вы долистали до 358 страницы
                     яндекса и всё равно не нашли что искали, то вам в "Наш магазинчик"</p>
-                <p><a href="#" class="btn btn-primary my-2">Синяя кнопушка</a> <a href="#" class="btn btn-secondary my-2">
-                    Серая кнопушка</a>
-                </p>
+                {% if categories %}
+                <div class="mt-4">
+                    <p class="mb-2 text-muted">Категории товаров:</p>
+                    {% for category in categories %}
+                    <a href="{% url 'catalog:category_products' category.pk %}" class="btn btn-secondary my-2">
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
                 <p>
-                    <a class="btn btn-primary" href="{% url 'catalog:product_create' %}" role="button">Добавить товар</a>
+                    <a class="btn btn-primary" href="{% url 'catalog:product_create' %}" role="button">Добавить
+                        товар</a>
                 </p>
             </div>
         </div>
     </section>
 
-{% block content %}
-{% endblock %}
+    {% block content %}
+    {% endblock %}
 
 </main>
 <footer class="text-body-secondary py-5">
-    <div class="container"><p class="float-end mb-1"><a href="#">Back to top</a></p>
-        <p class="mb-1">Album example is &copy; Bootstrap, but please download and customize it for yourself!</p>
-        <p class="mb-0">New to Bootstrap? <a href="/">Visit the homepage</a> or read our <a
-                href="/docs/5.3/getting-started/introduction">getting started guide</a>.</p></div>
+    <div class="container"><p class="float-end mb-1"><a href="#">Вжух наверх)</a></p>
+        <p class="mb-1">Карты, деньги, два ствола, три банана, огурец, суп, картошка, холодец, кетчуп, яйца, майонез.
+            &copy; Джейсон Стетхем</p>
+        <p class="mb-0">Понравилось? Хочешь больше великих цитат? <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">Переходи
+            по ссылке!</a></p></div>
 </footer>
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"
         class="astro-vvvwv3sm"></script>
