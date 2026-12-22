@@ -3,9 +3,12 @@ from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, View
-from catalog.models import Product
+from catalog.models import Product, Category
 from catalog.forms import ProductForm, ProductModeratorForm
+from catalog.services import get_products_from_cache, get_products_by_category
 
 
 class ContactView(View):
@@ -25,9 +28,36 @@ class ContactView(View):
 class ProductListView(ListView):
     model = Product
 
+    def get_queryset(self):
+        # Задание 4: Используем низкоуровневое кеширование из сервиса
+        return get_products_from_cache()
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['categories'] = Category.objects.all()
+        return context
+
+
+@method_decorator(cache_page(60 * 15), name='dispatch')
 class ProductDetailView(LoginRequiredMixin, DetailView):
     model = Product
+
+
+class CategoryProductListView(ListView):
+    # Задание 3: Отдельное представление для списка продуктов в категории
+    model = Product
+    template_name = 'catalog/category_products.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        category_id = self.kwargs.get('pk')
+        return get_products_by_category(category_id)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        category_id = self.kwargs.get('pk')
+        context['category'] = get_object_or_404(Category, pk=category_id)
+        return context
 
 
 class ProductCreateView(LoginRequiredMixin, CreateView):
